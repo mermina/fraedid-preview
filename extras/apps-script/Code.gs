@@ -21,7 +21,7 @@ var TABS = {
 
 function doPost(e) {
   var p = (e && e.parameter) || {};
-  if (p.website) return ok_();                       // honeypot filled: a bot, ignore quietly
+  if (p._honey || p.website) return ok_();           // honeypot filled: a bot, ignore quietly (field renamed _honey 8 Nov)
   if (!p.name || !p.email || !TABS[p.form]) return ok_();
 
   var lock = LockService.getScriptLock();
@@ -69,12 +69,11 @@ function autoReply_(p) {
   var en = p.lang === "en";
   var subject, body;
   if (p.form === "booking") {
-    subject = en ? "Thank you, I have received your request" : "Takk fyrir, ég hef fengið beiðnina þína";
+    // Short auto-reply wording: Marina, 8 Nov 2026 (Emilia to approve).
+    subject = en ? "Thank you for your booking request" : "Takk fyrir bókunarbeiðnina";
     body = en
-      ? "Hi " + first + ",\n\nThank you for getting in touch. I have received your request and will contact you within " + REPLY_HOURS +
-        " hours to find a time that suits you.\n\nI see clients at Ármúli 23, 108 Reykjavík.\n\nWarm wishes,\n" + SIGNATURE_EN
-      : "Hæ " + first + ",\n\nTakk fyrir að hafa samband. Ég hef fengið beiðnina þína og hef samband við þig innan " + REPLY_HOURS +
-        " klukkustunda til að finna tíma sem hentar.\n\nÉg tek á móti þér í Ármúla 23, 108 Reykjavík.\n\nHlýjar kveðjur,\n" + SIGNATURE;
+      ? "Hi " + first + ",\n\nThank you for your interest in booking a session. I will contact you shortly with available times for your visit.\n\nThank you,\n" + SIGNATURE_EN
+      : "Hæ " + first + ",\n\nTakk fyrir áhugann á að bóka tíma. Ég hef samband fljótlega með lausa tíma fyrir heimsóknina þína.\n\nTakk fyrir,\n" + SIGNATURE;
   } else {
     subject = en ? "You're on the Fræið waiting list" : "Þú ert komin(n) á biðlistann hjá Fræinu";
     body = en

@@ -51,6 +51,7 @@
   }
 
   // ---- forms ----
+  var sent = new URLSearchParams(location.search).get("sent");
   document.querySelectorAll(".js-form").forEach(function (form) {
     var status = form.querySelector(".form-status");
     var submit = form.querySelector('button[type="submit"]');
@@ -59,6 +60,7 @@
       status.textContent = text;
       status.classList.toggle("error", !!isError);
     };
+    if (sent && sent === form.id) show(form.dataset.thanks);
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -73,6 +75,17 @@
 
       var endpoint = form.dataset.endpoint;
       if (!endpoint) { show(form.dataset.notconnected, true); return; }
+
+      // FormSubmit (as on Love Raw Cake): a normal submit, so its "not a robot" check and the
+      // automatic reply work. It then sends the person back here with ?sent=<form id>.
+      if (endpoint.indexOf("formsubmit.co") > -1) {
+        var next = form.querySelector('input[name="_next"]');
+        if (next) next.value = location.href.split(/[?#]/)[0] + "?sent=" + form.id + "#" + form.id;
+        submit.disabled = true;
+        submit.textContent = form.dataset.sending;
+        form.submit();
+        return;
+      }
 
       // Several "when" boxes can be ticked: join them into one value for the sheet.
       var data = new FormData(form);

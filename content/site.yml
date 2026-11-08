@@ -22,9 +22,11 @@ address:
 domain: https://sjalfsvitund.is
 # Reply time promised under the booking form and in the auto-reply.
 reply_hours: 48
-# Address of the Google Apps Script that receives both forms (see extras/apps-script/README.md).
+# Where both forms are sent. FormSubmit, as on Love Raw Cake (8 Nov 2026): no account; the first real
+# submission sends emilia@sjalfsvitund.is a one-time activation email she must click.
+# (Alternative kept for later: Google Apps Script, see extras/apps-script/README.md.)
 # Empty = forms show a "not connected yet" message instead of sending.
-form_endpoint: ""
+form_endpoint: "https://formsubmit.co/emilia@sjalfsvitund.is"
 # Organisations shown under "Fagleg tengsl" (checked 3 Nov 2026 on their own sites).
 orgs:
   - name: Félag klínískra dáleiðenda
