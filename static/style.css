@@ -405,3 +405,12 @@ a.zoom:focus-visible { outline: 2px solid var(--taupe); outline-offset: 3px; }
 
 /* health disclaimer (Emilia 11 Nov) */
 .footer-disclaimer { font-size: 13px; line-height: 1.6; margin: 18px auto 0; }
+
+/* Fræðsla: text and photo as two equal squares, no frames (Marina 15 Nov) */
+.squares { display: grid; gap: 32px; }
+@media (min-width: 900px) { .squares { grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; } }
+.square-text { display: flex; flex-direction: column; justify-content: center; }
+.square-text h1 { margin-bottom: .2em; }
+.square-text .eyebrow { margin-bottom: 1.4rem; }
+.square-text p { max-width: 30em; margin: 0 0 1rem; }
+.square-photo { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius); margin: 0; }
