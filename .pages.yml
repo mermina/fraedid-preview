@@ -117,18 +117,15 @@ content:
       - { name: body, label: "Texti", type: object, fields: *is_en_text }
       - { name: photo, label: "Mynd (t.d. þú að kenna)", type: image }
       - { name: photo_alt, label: "Lýsing á myndinni", type: object, fields: *is_en }
-      - { name: form_heading, label: "Fyrirsögn yfir biðlistanum", type: object, fields: *is_en }
 
   - name: kyrrd-heima
-    label: "Kyrrð heima (hlutir í búðinni)"
+    label: "Kyrrð heima (væntanleg vörulína)"
     type: file
     path: content/kyrrd-heima.yml
     format: yaml
     fields:
       - { name: title, label: "Heiti síðunnar", type: object, fields: *is_en }
       - { name: intro, label: "Inngangur", type: object, fields: *is_en_text }
-      - { name: shop_address, label: "Heimilisfang búðarinnar", type: object, fields: *is_en }
-      - { name: opening_hours, label: "Opnunartími", type: object, fields: *is_en_text }
       - name: objects
         label: "Hlutir (efst = fyrst á síðunni)"
         type: object

@@ -26,13 +26,7 @@
   {% endif %}
 
   <div class="card soft visit">
-    {% if t(page.shop_address) %}
-    <p><span class="eyebrow">{{ t(s.address) }}</span><br>{{ t(page.shop_address) }}</p>
-    {% if t(page.opening_hours) %}<p><span class="eyebrow">{{ t(s.hours) }}</span><br>{{ t(page.opening_hours) }}</p>{% endif %}
-    {% else %}
-    <p>{{ t(s.shop_where_missing) }} <a href="tel:+354{{ site.phone|replace('-', '') }}">{{ site.phone }}</a> · <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
-    {% endif %}
-    {% if site.facebook %}<p>{{ t(s.facebook_follow) }} <a href="{{ site.facebook }}" rel="noopener" target="_blank">Facebook</a></p>{% endif %}
+    <p>{{ t(s.objects_follow) }}{% if site.facebook %} <a href="{{ site.facebook }}" rel="noopener" target="_blank">Facebook</a>{% endif %}{% if site.facebook and site.instagram %} ·{% endif %}{% if site.instagram %} <a href="{{ site.instagram }}" rel="noopener" target="_blank">Instagram</a>{% endif %}</p>
   </div>
 </div>
 {% endblock %}

@@ -29,7 +29,8 @@ phone: { is: Sími, en: Phone }
 email: { is: Netfang, en: Email }
 address: { is: Heimilisfang, en: Address }
 hours: { is: Opnunartími, en: Opening hours }
-shop_where_missing: { is: "Hafðu samband til að kíkja við:", en: "Get in touch to arrange a visit:" }
+objects_follow: { is: "Fylgstu með Fræinu til að frétta þegar vörulínan kemur:", en: "Follow Fræið to hear when the product line arrives:" }
+disclaimer: { is: "Þjónusta Fræsins kemur ekki í stað læknisfræðilegrar eða sálfræðilegrar greiningar eða meðferðar. Ef þú ert nú þegar í meðferð skaltu halda henni áfram samkvæmt ráðleggingum heilbrigðisstarfsfólks.", en: "Fræið's services do not replace medical or psychological diagnosis or treatment. If you are already receiving treatment, please continue as advised by your healthcare professionals." }
 objects_soon: { is: Myndir af hlutunum koma fljótlega., en: Photos of the objects are coming soon. }
 blog_intro: { is: Greinar frá Fræinu., en: Articles from Fræið. }
 blog_empty: { is: Fyrstu greinarnar eru væntanlegar., en: The first articles are on their way. }
@@ -58,9 +59,9 @@ form:
   when_weekends: { is: Helgar, en: Weekends }
   message: { is: "Viltu segja eitthvað meira?", en: "Anything else you'd like to say?" }
   message_course: { is: "Viltu segja eitthvað meira? (t.d. hvað þú vilt helst læra)", en: "Anything else? (e.g. what you would most like to learn)" }
-  message_note: { is: "Aðeins Emilía les það sem þú skrifar hér og farið er með það sem trúnaðarmál. Þú þarft ekki að lýsa því sem þú vilt vinna með í smáatriðum; við förum yfir það saman í fyrsta tímanum.", en: "Only Emilia reads what you write here, and it is treated as confidential. You don't need to describe what you want to work on in detail; we will go through it together in the first session." }
-  followup_notice: { is: "Eftir tímann sendir Emilía þér stutta kveðju og stöku sinnum fréttir frá Fræinu. Þú getur afþakkað hvenær sem er, með einum smelli neðst í póstinum.", en: "After your session Emilia will send you a short note, and now and then news from Fræið. You can unsubscribe at any time with one click at the bottom of the email." }
-  newsletter: { is: Ég vil fá fréttir og tilboð frá Fræinu (sjaldan), en: "I'd like news and offers from Fræið (rarely)" }
+  message_note: { is: "Aðeins Emilia les það sem þú skrifar hér og farið er með það sem trúnaðarmál. Þú þarft ekki að lýsa því sem þú vilt vinna með í smáatriðum; við förum yfir það saman í fyrsta tímanum.", en: "Only Emilia reads what you write here, and it is treated as confidential. You don't need to describe what you want to work on in detail; we will go through it together in the first session." }
+  followup_notice: { is: "Eftir tímann sendir Emilia þér stutta kveðju.", en: "After your session Emilia will send you a short note." }
+  newsletter: { is: "Ég vil fá fréttir og fræðsluefni frá Fræinu (valfrjálst)", en: "I'd like to receive news and educational content from Fræið (optional)" }
   optional: { is: valfrjálst, en: optional }
   submit_booking: { is: Ég vil bóka tíma, en: I'd like to book }
   submit_course: { is: Skrá mig á biðlista, en: Join the waiting list }
@@ -69,8 +70,8 @@ form:
   # FormSubmit (same service as Love Raw Cake): email subject + the automatic reply the person gets. Wording: Marina 8 Nov; Emilia to approve.
   subject_booking: { is: "Ný bókunarbeiðni – Fræið", en: "New booking request – Fræið (EN)" }
   subject_course: { is: "Nýr á biðlista – Fræðsla", en: "New on the course waiting list – Fræið (EN)" }
-  autoresponse_booking: { is: "Takk fyrir áhugann á að bóka tíma. Ég hef samband fljótlega með lausa tíma fyrir heimsóknina þína. Takk fyrir, Emilía · Fræið · sjalfsvitund.is · 894-5100", en: "Thank you for your interest in booking a session. I will contact you shortly with available times for your visit. Thank you, Emilia · Fræið · sjalfsvitund.is · +354 894-5100" }
-  autoresponse_course: { is: "Takk fyrir áhugann! Þú ert komin(n) á biðlistann og verður meðal þeirra fyrstu til að frétta þegar námskeiðin fara af stað. Hlýjar kveðjur, Emilía · Fræið · sjalfsvitund.is", en: "Thank you for your interest! You are on the waiting list and will be among the first to hear when the courses begin. Warm wishes, Emilia · Fræið · sjalfsvitund.is" }
+  autoresponse_booking: { is: "Takk fyrir áhugann á að bóka tíma. Ég hef samband fljótlega með lausa tíma fyrir heimsóknina þína. Takk fyrir, Emilia · Fræið · sjalfsvitund.is · 894-5100", en: "Thank you for your interest in booking a session. I will contact you shortly with available times for your visit. Thank you, Emilia · Fræið · sjalfsvitund.is · +354 894-5100" }
+  autoresponse_course: { is: "Takk fyrir áhugann! Þú ert komin(n) á biðlistann og verður meðal þeirra fyrstu til að frétta þegar námskeiðin fara af stað. Hlýjar kveðjur, Emilia · Fræið · sjalfsvitund.is", en: "Thank you for your interest! You are on the waiting list and will be among the first to hear when the courses begin. Warm wishes, Emilia · Fræið · sjalfsvitund.is" }
   thanks_course: { is: "Takk! Þú ert komin(n) á biðlistann. Staðfesting er á leiðinni í netfangið þitt.", en: "Thank you! You are on the waiting list. A confirmation is on its way to your inbox." }
   error: { is: "Eitthvað fór úrskeiðis. Reyndu aftur, eða hringdu í 894-5100.", en: "Something went wrong. Please try again, or call 894-5100." }
   not_connected: { is: "Forskoðun: formið er ekki tengt enn, svo ekkert var sent.", en: "Preview: the form isn't connected yet, so nothing was sent." }
