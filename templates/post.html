@@ -10,7 +10,7 @@
   <p class="muted">{{ when(post.date) }} · {{ site.owner }}</p>
   {% set src = img(post.image, 1200) %}
   {% if src %}<img class="rounded" src="{{ root }}{{ src }}" alt="">{% endif %}
-  <div class="prose">{{ md(post.body) }}</div>
+  <div class="prose">{{ md(post.article or post.body) }}</div>
   <p class="share"><a class="btn btn-ghost" rel="noopener" target="_blank"
      href="https://www.facebook.com/sharer/sharer.php?u={{ (site.domain ~ '/' ~ path)|urlencode }}">{{ t(s.share_fb) }}</a></p>
 </article>

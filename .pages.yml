@@ -3,6 +3,9 @@
 # Every text is a pair: Íslenska + English. YAML anchors (&is_en, *is_en) reuse the pair definitions.
 
 settings:
+  # merge: keep keys the editor doesn't show (site name, domain, form address...) when Emilia saves a file
+  content:
+    merge: true
   commit:
     identity: user
 
@@ -17,6 +20,7 @@ content:
   - name: home
     label: "Forsíða"
     type: file
+    operations: { delete: false }
     path: content/home.yml
     format: yaml
     fields:
@@ -54,6 +58,7 @@ content:
   - name: um-mig
     label: "Um mig"
     type: file
+    operations: { delete: false }
     path: content/um-mig.yml
     format: yaml
     fields:
@@ -71,6 +76,7 @@ content:
   - name: klinisk-daleidsla
     label: "Klínísk dáleiðsla"
     type: file
+    operations: { delete: false }
     path: content/klinisk-daleidsla.yml
     format: yaml
     fields: &service_fields
@@ -101,6 +107,7 @@ content:
   - name: hugraen-endurforritun
     label: "Hugræn endurforritun"
     type: file
+    operations: { delete: false }
     path: content/hugraen-endurforritun.yml
     format: yaml
     fields: *service_fields
@@ -109,6 +116,7 @@ content:
   - name: fraedsla
     label: "Fræðsla (námskeið)"
     type: file
+    operations: { delete: false }
     path: content/fraedsla.yml
     format: yaml
     fields:
@@ -121,6 +129,7 @@ content:
   - name: kyrrd-heima
     label: "Kyrrð heima (væntanleg vörulína)"
     type: file
+    operations: { delete: false }
     path: content/kyrrd-heima.yml
     format: yaml
     fields:
@@ -140,6 +149,7 @@ content:
   - name: hafa-samband
     label: "Bóka tíma"
     type: file
+    operations: { delete: false }
     path: content/hafa-samband.yml
     format: yaml
     fields:
@@ -151,20 +161,22 @@ content:
     type: collection
     path: content/blogg
     format: yaml-frontmatter
-    filename: "{fields.date}-{primary}.md"
-    view: { fields: [title.is, date], default: { sort: date, order: desc } }
+    filename: { template: "{year}-{month}-{day}-{fields.title.is}.md", field: create }
+    view: { primary: title.is, fields: [title.is, date], sort: [date], default: { sort: date, order: desc } }
     fields:
       - { name: title, label: "Fyrirsögn", type: object, fields: *is_en }
-      - { name: date, label: "Dagsetning", type: date, required: true }
+      - { name: date, label: "Dagsetning", type: date, required: true, options: { format: yyyy-MM-dd } }
       - { name: image, label: "Mynd (líka á Facebook þegar greininni er deilt)", type: image, description: "Lárétt mynd, helst 1200 × 630 px" }
       - { name: excerpt, label: "Stutt kynning (1–2 setningar)", type: object, fields: *is_en_text }
-      - { name: body, label: "Greinin. Auð lína á milli málsgreina; **feitt**, *skáletrað*", type: object, fields: *is_en_text }
+      # not "body": in front-matter files Pages CMS reserves "body" for the text below the front matter
+      - { name: article, label: "Greinin. Auð lína á milli málsgreina; **feitt**, *skáletrað*", type: object, fields: *is_en_text }
       - { name: show, label: "Birta á síðunni", type: boolean, default: true }
 
   # ---------------- Almennt ----------------
   - name: site
     label: "Símanúmer, netfang og samtök"
     type: file
+    operations: { delete: false }
     path: content/site.yml
     format: yaml
     fields:

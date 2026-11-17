@@ -24,7 +24,7 @@ def load_yml(path):
         return yaml.safe_load(f) or {}
 
 def load_post(path):
-    """Blog post: everything lives in the front matter (title, body... each with is/en)."""
+    """Blog post: everything lives in the front matter (title, article... each with is/en)."""
     text = open(path, encoding="utf-8").read()
     meta = yaml.safe_load(text.split("---", 2)[1]) if text.startswith("---") else {}
     meta["slug"] = os.path.splitext(os.path.basename(path))[0]
@@ -41,7 +41,10 @@ def img(src, width=1200):
     if not os.path.exists(srcpath):
         print("  ! missing image:", rel)
         return ""
-    name = os.path.splitext(os.path.basename(rel))[0] + ".jpg"
+    # name from the whole path under media/, so media/kerti.jpg and media/kyrrd-heima/kerti.jpg don't share one web copy
+    base = rel[len("media/"):] if rel.startswith("media/") else rel
+    stem, ext = os.path.splitext(base)
+    name = stem.replace("/", "-") + ("" if ext.lower() in (".jpg", ".jpeg") else "-" + ext.lower().lstrip(".")) + ".jpg"
     outrel = "media/w%d/%s" % (width, name)
     outpath = os.path.join(OUT, outrel)
     if not os.path.exists(outpath) or os.path.getmtime(outpath) < os.path.getmtime(srcpath):
