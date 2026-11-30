@@ -89,7 +89,7 @@
     </div>
     <div class="footer-orgs">
       <ul aria-label="{{ t(s.orgs_heading) }}">
-        {% for o in site.orgs %}
+        {% for o in site.orgs if o.show is not false %}
         <li><a href="{{ o.url }}" rel="noopener" target="_blank">{% if o.logo %}<img src="{{ root }}{{ img(o.logo, 600) }}" alt="" width="120" height="40" loading="lazy">{% endif %}<span>{{ o.name }}<small>{{ t(o.role) }}</small></span></a></li>
         {% endfor %}
       </ul>

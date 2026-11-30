@@ -405,3 +405,8 @@ a.zoom:focus-visible { outline: 2px solid var(--taupe); outline-offset: 3px; }
 
 /* health disclaimer (Emilia 11 Nov) */
 .footer-disclaimer { font-size: 13px; line-height: 1.6; margin: 18px auto 0; }
+
+/* blog photo credit */
+.post-photo { margin: 24px 0; }
+.post-photo .rounded { margin: 0; }
+.post-photo figcaption { font-size: .85rem; margin-top: 6px; }

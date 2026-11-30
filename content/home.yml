@@ -36,16 +36,16 @@ offer:
     is: Ég vinn meðal annars með
     en: Among the things I work with
   works_with:
-    - { is: Sjálfsmynd og sjálfstraust, en: Self-image and self-confidence }
-    - { is: Samskipti og tengsl, en: Communication and relationships }
-    - { is: Kvíða og streitu, en: Anxiety and stress }
-    - { is: Áföll og erfiða lífsreynslu, en: Trauma and difficult life experiences }
-    - { is: Innri pressu og fullkomnunaráráttu, en: Inner pressure and perfectionism }
-    - { is: Mörk og sjálfsvirðingu, en: Boundaries and self-respect }
-    - { is: Ávana og endurtekin hegðunarmynstur, en: Habits and repeating patterns of behaviour }
-    - { is: Tilfinningalega vanlíðan, en: Emotional distress }
-    - { is: Ástarsorg og erfið sambandsmynstur, en: Heartbreak and difficult relationship patterns }
-    - { is: Breytingaskeið og tímamót í lífinu, en: Life transitions and turning points }
+    - { is: Sjálfsmynd og sjálfstraust, en: Self-image and self-confidence, show: true }
+    - { is: Samskipti og tengsl, en: Communication and relationships, show: true }
+    - { is: Kvíða og streitu, en: Anxiety and stress, show: true }
+    - { is: Áföll og erfiða lífsreynslu, en: Trauma and difficult life experiences, show: true }
+    - { is: Innri pressu og fullkomnunaráráttu, en: Inner pressure and perfectionism, show: true }
+    - { is: Mörk og sjálfsvirðingu, en: Boundaries and self-respect, show: true }
+    - { is: Ávana og endurtekin hegðunarmynstur, en: Habits and repeating patterns of behaviour, show: true }
+    - { is: Tilfinningalega vanlíðan, en: Emotional distress, show: true }
+    - { is: Ástarsorg og erfið sambandsmynstur, en: Heartbreak and difficult relationship patterns, show: true }
+    - { is: Breytingaskeið og tímamót í lífinu, en: Life transitions and turning points, show: true }
 
 name_story:
   heading:
@@ -55,7 +55,9 @@ name_story:
     is: Fræið varð til út frá þeirri hugmynd að innan hvers einstaklings búi möguleikar til vaxtar og breytinga. Líkt og fræ þarf réttar aðstæður til að spíra þurfum við stundum að staldra við, skoða það sem liggur undir yfirborðinu, vinna úr því sem heldur aftur af okkur og skapa nýjar leiðir fram á við.
     en: Fræið means "the seed". It grew from the idea that within every person lies the potential for growth and change. Just as a seed needs the right conditions to sprout, we sometimes need to pause, look at what lies beneath the surface, work through what holds us back and create new ways forward.
   mottos:
-    - is: Markmiðið er ekki að breyta því hver þú ert, heldur að hjálpa þér að finna leiðina aftur að þér.
+    - show: true
+      is: Markmiðið er ekki að breyta því hver þú ert, heldur að hjálpa þér að finna leiðina aftur að þér.
       en: The aim is not to change who you are, but to help you find your way back to yourself.
-    - is: Innri breytingar skapa ytri áhrif.
+    - show: true
+      is: Innri breytingar skapa ytri áhrif.
       en: Inner change creates outer impact.

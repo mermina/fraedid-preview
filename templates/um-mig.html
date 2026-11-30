@@ -26,12 +26,12 @@
   <div class="wrap two-col about-facts">
     <div class="card soft">
       <h3>{{ t(page.education_heading) }}</h3>
-      <ul class="ticks">{% for i in page.education %}<li>{{ t(i) }}</li>{% endfor %}</ul>
+      <ul class="ticks">{% for i in page.education if i.show is not false %}<li>{{ t(i) }}</li>{% endfor %}</ul>
     </div>
     <div class="card soft">
       <h3>{{ t(page.links_heading) }}</h3>
       <ul class="orgs">
-        {% for o in site.orgs %}
+        {% for o in site.orgs if o.show is not false %}
         <li>{% if o.logo %}<a class="org-logo" href="{{ o.url }}" rel="noopener" target="_blank" tabindex="-1" aria-hidden="true"><img src="{{ root }}{{ img(o.logo, 600) }}" alt="" loading="lazy"></a>{% endif %}<a href="{{ o.url }}" rel="noopener" target="_blank">{{ o.name }}</a><span class="muted">{{ t(o.role) }}</span></li>
         {% endfor %}
       </ul>

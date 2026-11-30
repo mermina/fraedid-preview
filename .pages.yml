@@ -28,7 +28,7 @@ content:
         label: "Efst á forsíðu"
         type: object
         fields:
-          - { name: photo, label: "Mynd í boganum (hægra megin)", type: image, description: "Upprétt mynd virkar best" }
+          - { name: photo, label: "Mynd í boganum (hægra megin)", type: image, description: "Upprétt 4:5, um 1200 × 1500 px, JPG. Skorin í bogaform 4:5 (brúnir skornar af); færðu aðalatriðið til með reitnum hér fyrir neðan." }
           - { name: photo_alt, label: "Lýsing á myndinni", type: object, fields: [ { name: is, label: "Íslenska", type: string }, { name: en, label: "English", type: string } ] }
           - { name: photo_focus, label: "Hvaða hluti myndarinnar sést", type: string, description: "T.d. 50% 45% (lárétt, lóðrétt)" }
           - name: intro
@@ -45,14 +45,14 @@ content:
               [ { name: is, label: "Íslenska", type: string }, { name: en, label: "English", type: string } ] }
           - { name: body, label: "Texti (auð lína á milli málsgreina)", type: object, fields: *is_en_text }
           - { name: works_with_heading, label: "Fyrirsögn listans", type: object, fields: *is_en }
-          - { name: works_with, label: "Ég vinn meðal annars með (listi)", type: object, list: true, fields: *is_en }
+          - { name: works_with, label: "Ég vinn meðal annars með (listi)", type: object, list: true, fields: &is_en_show [ { name: is, label: "Íslenska", type: string }, { name: en, label: "English", type: string }, { name: show, label: "Sýna á síðunni", type: boolean, default: true } ] }
       - name: name_story
         label: "Af hverju Fræið? (græni hlutinn neðst)"
         type: object
         fields:
           - { name: heading, label: "Fyrirsögn", type: object, fields: *is_en }
           - { name: body, label: "Texti", type: object, fields: *is_en_text }
-          - { name: mottos, label: "Einkunnarorð", type: object, list: true, fields: *is_en_text }
+          - { name: mottos, label: "Einkunnarorð", type: object, list: true, fields: [ { name: is, label: "Íslenska", type: text }, { name: en, label: "English", type: text }, { name: show, label: "Sýna á síðunni", type: boolean, default: true } ] }
 
   # ---------------- Um mig ----------------
   - name: um-mig
@@ -63,13 +63,13 @@ content:
     format: yaml
     fields:
       - { name: heading, label: "Fyrirsögn", type: object, fields: *is_en }
-      - { name: photo, label: "Mynd af þér", type: image, description: "Upprétt mynd, a.m.k. 1200 px á hæð" }
+      - { name: photo, label: "Mynd af þér", type: image, description: "Upprétt 4:5, um 1200 × 1500 px, JPG. Skorin í 4:5 með bogadregnum toppi; hafðu andlitið ofarlega í miðjunni." }
       - { name: photo_alt, label: "Lýsing á myndinni (fyrir skjálesara)", type: object, fields: *is_en }
       - { name: body, label: "Texti um þig", type: object, fields: *is_en_text }
       - { name: where, label: "Hvar þú tekur á móti fólki", type: object, fields: *is_en }
       - { name: quote, label: "Tilvitnun", type: object, fields: *is_en_text }
       - { name: education_heading, label: "Fyrirsögn: menntun", type: object, fields: *is_en }
-      - { name: education, label: "Menntun og reynsla (listi)", type: object, list: true, fields: *is_en }
+      - { name: education, label: "Menntun og reynsla (listi)", type: object, list: true, fields: *is_en_show }
       - { name: links_heading, label: "Fyrirsögn: fagleg tengsl", type: object, fields: *is_en }
 
   # ---------------- Meðferðir ----------------
@@ -95,6 +95,7 @@ content:
         fields:
           - { name: heading, label: "Fyrirsögn", type: object, fields: *is_en }
           - { name: body, label: "Texti. Listi: byrjaðu línu á '- '", type: object, fields: *is_en_text }
+          - { name: show, label: "Sýna á síðunni", type: boolean, default: true }
       - { name: faq_heading, label: "Fyrirsögn: spurningar", type: object, fields: *is_en }
       - name: faq
         label: "Algengar spurningar"
@@ -103,6 +104,7 @@ content:
         fields:
           - { name: q, label: "Spurning", type: object, fields: *is_en }
           - { name: a, label: "Svar", type: object, fields: *is_en_text }
+          - { name: show, label: "Sýna á síðunni", type: boolean, default: true }
 
   - name: hugraen-endurforritun
     label: "Hugræn endurforritun"
@@ -123,7 +125,7 @@ content:
       - { name: title, label: "Heiti síðunnar", type: object, fields: *is_en }
       - { name: coming_soon, label: "Undirfyrirsögn", type: object, fields: *is_en }
       - { name: body, label: "Texti", type: object, fields: *is_en_text }
-      - { name: photo, label: "Mynd (t.d. þú að kenna)", type: image }
+      - { name: photo, label: "Mynd (t.d. þú að kenna)", type: image, description: "Lárétt 4:3, um 1600 × 1200 px, JPG. Skorin í 4:3; aðalatriðið í miðjunni, aðeins ofan við miðju." }
       - { name: photo_alt, label: "Lýsing á myndinni", type: object, fields: *is_en }
 
   - name: kyrrd-heima
@@ -140,7 +142,7 @@ content:
         type: object
         list: { collapsible: { collapsed: true, summary: "{fields.name.is}" } }
         fields:
-          - { name: image, label: "Mynd", type: image, required: true }
+          - { name: image, label: "Mynd", type: image, required: true, description: "Lárétt 4:3, um 1600 × 1200 px, JPG. Skorin í 4:3 á síðunni; heil mynd sést þegar smellt er á hana." }
           - { name: name, label: "Heiti", type: object, fields: *is_en }
           - { name: text, label: "Ein lína um hlutinn", type: object, fields: *is_en_text }
           - { name: source, label: "Hvaðan er myndin? (ekki sýnt á síðunni)", type: string, description: "T.d. eigin mynd, eða ljósmyndari + leyfi" }
@@ -166,7 +168,8 @@ content:
     fields:
       - { name: title, label: "Fyrirsögn", type: object, fields: *is_en }
       - { name: date, label: "Dagsetning", type: date, required: true, options: { format: yyyy-MM-dd } }
-      - { name: image, label: "Mynd (líka á Facebook þegar greininni er deilt)", type: image, description: "Lárétt mynd, helst 1200 × 630 px" }
+      - { name: image, label: "Mynd (líka á Facebook þegar greininni er deilt)", type: image, description: "Lárétt, helst 1200 × 630 px, JPG (sama mynd á Facebook). Í bloggyfirlitinu skorin í 4:3; í greininni sést hún heil." }
+      - { name: image_credit, label: "Hvaðan er myndin?", type: string, description: "T.d. Ljósmynd: Nafn / Pexels. Tómt = ekkert birtist (þín eigin mynd)." }
       - { name: excerpt, label: "Stutt kynning (1–2 setningar)", type: object, fields: *is_en_text }
       # not "body": in front-matter files Pages CMS reserves "body" for the text below the front matter
       - { name: article, label: "Greinin. Auð lína á milli málsgreina; **feitt**, *skáletrað*", type: object, fields: *is_en_text }
@@ -196,5 +199,6 @@ content:
           - { name: name, label: "Heiti", type: string, required: true }
           - { name: role, label: "Hlutverk", type: object, fields: *is_en }
           - { name: url, label: "Vefslóð", type: string }
-          - { name: logo, label: "Merki samtakanna", type: image }
+          - { name: logo, label: "Merki samtakanna", type: image, description: "Merkið á hvítum eða gegnsæjum grunni (PNG), um 600 px á breidd. Sést heilt (ekki skorið), 64 px á hæð." }
+          - { name: show, label: "Sýna á síðunni", type: boolean, default: true }
       # name, owner, title_line, domain, form_endpoint: set up by Marina, not edited here.

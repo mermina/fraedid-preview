@@ -153,7 +153,7 @@ def main():
         # Preview: keep search engines away until launch.
         open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nDisallow: /\n")
     else:
-        dom = site["domain"].rstrip("/")
+        dom = (site.get("domain") or "").rstrip("/")
         open(os.path.join(OUT, "CNAME"), "w").write(dom.split("//", 1)[1] + "\n")
         open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % dom)
         today = datetime.date.today().isoformat()

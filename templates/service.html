@@ -12,7 +12,7 @@
 
 <div class="wrap service-grid">
   <div class="prose">
-    {% for sec in page.sections %}
+    {% for sec in page.sections if sec.show is not false %}
     <section>
       <h2>{{ t(sec.heading) }}</h2>
       {{ md(sec.body) }}
@@ -22,7 +22,7 @@
     {% if page.faq %}
     <section id="spurningar">
       <h2>{{ t(page.faq_heading) }}</h2>
-      {% for f in page.faq %}
+      {% for f in page.faq if f.show is not false %}
       <details class="faq">
         <summary>{{ t(f.q) }}</summary>
         <p>{{ t(f.a) }}</p>

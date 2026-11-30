@@ -11,7 +11,8 @@ price:
     en: about 2½–3 hours
   amount: 47.000 kr.
 sections:
-  - heading:
+  - show: true
+    heading:
       is: Hvað er Hugræn endurforritun?
       en: What is cognitive reprogramming?
     body:
@@ -27,7 +28,8 @@ sections:
         The treatment combines elements of Ego State Therapy (working with different parts of the self), Subliminal Therapy and trauma therapy, together with knowledge from neuroscience and research on how the mind works.
 
         Among other things, we work with beliefs and messages formed through upbringing and life experience, unprocessed feelings that may affect your wellbeing today, and the parts of the self that developed to cope with different situations in life. The aim is to work with what may lie behind them rather than symptoms alone, and so create the conditions for change, greater wellbeing and more inner peace.
-  - heading:
+  - show: true
+    heading:
       is: Hugræn endurforritun getur meðal annars nýst við
       en: Cognitive reprogramming can help with, among other things
     body:
@@ -53,7 +55,8 @@ sections:
         - Insecurity and lack of self-confidence
         - Sexual and intimacy difficulties
         - Life changes and demanding periods
-  - heading:
+  - show: true
+    heading:
       is: Sérstök áhersla
       en: A particular focus
     body:

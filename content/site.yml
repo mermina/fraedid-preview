@@ -29,13 +29,15 @@ reply_hours: 48
 form_endpoint: "https://formsubmit.co/emilia@sjalfsvitund.is"
 # Organisations shown under "Fagleg tengsl" (checked 3 Nov 2026 on their own sites).
 orgs:
-  - name: Félag klínískra dáleiðenda
+  - show: true
+    name: Félag klínískra dáleiðenda
     role:
       is: Meðstjórnandi
       en: Board member
     url: https://kvidalaus.is/um
     logo: /media/samtok/fkd.png
-  - name: Dáleiðslufélagið
+  - show: true
+    name: Dáleiðslufélagið
     role:
       is: Félagsmaður
       en: Member

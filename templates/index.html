@@ -39,7 +39,7 @@
     </div>
     <div class="card soft">
       <h3>{{ t(page.offer.works_with_heading) }}</h3>
-      <ul class="ticks ticks-2">{% for i in page.offer.works_with %}<li>{{ t(i) }}</li>{% endfor %}</ul>
+      <ul class="ticks ticks-2">{% for i in page.offer.works_with if i.show is not false %}<li>{{ t(i) }}</li>{% endfor %}</ul>
     </div>
   </div>
 </section>
@@ -48,7 +48,7 @@
   <div class="wrap narrow center">
     <h2>{{ t(page.name_story.heading) }}</h2>
     <p>{{ t(page.name_story.body) }}</p>
-    {% for m in page.name_story.mottos %}
+    {% for m in page.name_story.mottos if m.show is not false %}
     <p class="motto">{{ t(m) }}</p>
     {% endfor %}
     <a class="btn" href="{{ url('hafa-samband') }}">{{ t(s.book) }}</a>
