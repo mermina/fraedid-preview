@@ -127,7 +127,7 @@ content:
       - { name: photo_alt, label: "Lýsing á myndinni", type: object, fields: *is_en }
 
   - name: kyrrd-heima
-    label: "Kyrrð heima (væntanleg vörulína)"
+    label: "Kyrrð (væntanleg vörulína)"
     type: file
     operations: { delete: false }
     path: content/kyrrd-heima.yml
